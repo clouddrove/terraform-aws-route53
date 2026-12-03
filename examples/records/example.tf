@@ -6,6 +6,16 @@ locals {
   zone_id = "Z08XXXXXXQJXXCJCXXXX" # Route53 Zone ID
 }
 
+resource "aws_route53_cidr_collection" "example" {
+  name = "example-collection"
+}
+
+resource "aws_route53_cidr_location" "canada" {
+  cidr_collection_id = aws_route53_cidr_collection.example.id
+  name               = "canada"
+  cidr_blocks        = ["192.0.2.0/24"]
+}
+
 module "route53" {
   source = "../../"
 
@@ -55,8 +65,8 @@ module "route53" {
       records        = ["192.0.2.30"]
       ttl            = 300
       cidr_routing_policy = {
-        collection_id = "C1A2B3C4D5E6F7" # Replace with an existing Route 53 CIDR collection ID.
-        location_name = "canada"         # Replace with a location in that collection.
+        collection_id = aws_route53_cidr_collection.example.id
+        location_name = aws_route53_cidr_location.canada.name
       }
     },
     {

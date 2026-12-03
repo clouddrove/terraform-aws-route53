@@ -47,6 +47,7 @@ module_dependencies:
 # yamllint disable rule:line-length
 description: |-
   Terraform module to create Route 53 hosted zones and DNS records, including DNSSEC signing, geoproximity, and IP-based routing policies. IP-based records reference a CIDR collection managed separately.
+  Before disabling DNSSEC (`dnssec_enabled = false`) or destroying a DNSSEC-signed zone, remove the DS record from the parent zone or registrar and wait out its TTL to avoid `SERVFAIL` for validating resolvers.
 
 
 # How to use this project
