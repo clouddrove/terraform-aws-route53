@@ -15,41 +15,37 @@ on:
 jobs:
   tf-checks-private-hostedzone-example:
     if: github.actor != 'dependabot[bot]'
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/private-hostedzone/'
+      terraform_directory: './examples/private-hostedzone/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-public-hostedzone-example:
     if: github.actor != 'dependabot[bot]'
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/public-hostedzone/'
+      terraform_directory: './examples/public-hostedzone/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-records-example:
     if: github.actor != 'dependabot[bot]'
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/records/'
+      terraform_directory: './examples/records/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
+    secrets: inherit
   tf-checks-vpc-association-example:
     if: github.actor != 'dependabot[bot]'
-    uses: clouddrove/github-shared-workflows/.github/workflows/tf-checks.yml@v2
+    uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
     with:
-      working_directory: './examples/vpc-association/'
+      terraform_directory: './examples/vpc-association/'
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets:
-      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}    
+    secrets: inherit   
